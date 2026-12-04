@@ -12,8 +12,8 @@ return (
 
       <div className="flex items-center gap-6">
         <Link to="/" className="text-sm font-medium text-slate-600 hover:text-indigo-600"> Home </Link>
-        <Link to="/about" className="text-sm font-medium text-slate-600 hover:text-indigo-600"> About</Link>
-        <Link to="/contact" className="text-sm font-medium text-slate-600 hover:text-indigo-600"> Contact </Link>
+        <Link to="/about" className="text-sm font-medium text-slate-600 hover:text-indigo-600"> About </Link>
+        <Link to="/contact" className="text-sm font-medium text-slate-600 hover:text-indigo-600"> Contacts </Link>
       </div>
 
       <div className="flex items-center gap-4">
