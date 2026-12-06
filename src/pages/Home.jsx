@@ -1,5 +1,8 @@
 import { Link } from 'react-router-dom'
-import { ArrowRight, Users, MessageCircle, CircleCheck, Sparkles, CircleCheckBig, } from 'lucide-react'
+import { ArrowRight, Users, MessageCircle, CircleCheck, Sparkles, CircleCheckBig , } from 'lucide-react'
+import friendsImage from '../assets/images/friends.jpg'
+import workplaceImage from '../assets/images/workplace.jpg'
+import eventImage from '../assets/images/event-planning.jpg'
 
 function Home() {
 return (
@@ -192,6 +195,44 @@ return (
 </div>
 </div>
 </section>
+
+ <section className="bg-white px-6 py-20">
+    <div className="mx-auto max-w-7xl">
+        <div className="mx-auto mb-14 max-w-2xl text-center">
+            <span className="mb-4 inline-block rounded-full bg-indigo-100 px-4 py-2 text-sm font-semibold text-indigo-600"> WHO IS IT FOR? </span>
+            <h2 className="mb-5 text-3xl font-bold tracking-tight text-slate-900 md:text-4xl"> One Platform. Decisions for Every Group. </h2>
+            <p className="text-lg leading-8 text-slate-600">  Whether you're planning with friends, collaborating with colleagues or organizing an event, DecisionDeck makes group decisions easier.</p>
+        </div>
+     <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
+      <div className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 transition duration-300 hover:-translate-y-1 hover:border-indigo-300 hover:shadow-lg">
+     <div className="h-56 overflow-hidden"> <img src={friendsImage} alt="Friends planning together around a table" className="h-full w-full object-cover transition duration-300 hover:scale-105" />
+         </div>
+         <div className="p-6">
+          <h3 className="mb-3 text-xl font-bold text-slate-900"> Friends and Groups </h3>
+          <p className="text-base leading-7 text-slate-600">  Make group plans without endless discussions. Compare ideas, share opinions and decide what everyone wants to do together.</p>
+    </div>
+ </div>
+     <div className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 transition duration-300 hover:-translate-y-1 hover:border-indigo-300 hover:shadow-lg">
+         <div className="h-56 overflow-hidden">
+             <img src={workplaceImage} alt="Colleagues collaborating around a laptop" className="h-full w-full object-cover transition duration-300 hover:scale-105" />
+     </div>
+        <div className="p-6">
+             <h3 className="mb-3 text-xl font-bold text-slate-900"> Teams and Workplaces </h3>
+              <p className="text-base leading-7 text-slate-600"> Bring team members together to compare suggestions, discuss possibilities and make collaborative workplace decisions. </p>
+        </div>
+ </div>
+    <div className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 transition duration-300 hover:-translate-y-1 hover:border-indigo-300 hover:shadow-lg">
+        <div className="h-56 overflow-hidden"> <img src={eventImage} alt="Event planners preparing a venue" className="h-full w-full object-cover transition duration-300 hover:scale-105" /> 
+    </div>
+         <div className="p-6">
+        <h3 className="mb-3 text-xl font-bold text-slate-900"> Event Planners </h3>
+         <p className="text-base leading-7 text-slate-600"> Organize events with less uncertainty. Gather preferences and agree on venues, activities and event details. </p>
+     </div>
+ </div>
+ </div>
+</div>
+</section>
+
 </div>
 )
 }
