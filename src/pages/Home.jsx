@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { ArrowRight, Users, MessageCircle, CircleCheck, Sparkles, CircleCheckBig , } from 'lucide-react'
+import { ArrowRight, Users, MessageCircle, CircleCheck, Sparkles, CircleCheckBig , ListChecks, MessagesSquare, ChartNoAxesColumnIncreasing, ShieldCheck } from 'lucide-react'
 import friendsImage from '../assets/images/friends.jpg'
 import workplaceImage from '../assets/images/workplace.jpg'
 import eventImage from '../assets/images/event-planning.jpg'
@@ -231,6 +231,38 @@ return (
  </div>
  </div>
 </div>
+</section>
+
+<section className="bg-slate-50 px-6 py-20 md:py-24">
+    <div className="mx-auto max-w-7xl">
+        <div className="mx-auto mb-14 max-w-2xl text-center">
+            <span className="mb-4 inline-block rounded-full bg-indigo-100 px-4 py-2 text-sm font-semibold text-indigo-600"> BUILT FOR BETTER DECISIONS </span>
+            <h2 className="mb-5 text-3xl font-bold tracking-tight text-slate-900 md:text-4xl"> Designed for Everyday Group Decisions </h2>
+            <p className="text-lg leading-8 text-slate-600"> Everything your group needs to move from scattered opinions to organized discussions and confident decisions. </p>
+        </div>
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="rounded-2xl border border-slate-200 bg-white p-7 transition duration-300 hover:-translate-y-1 hover:border-indigo-300 hover:shadow-lg">
+                <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-xl bg-indigo-100 text-indigo-600"> <ListChecks size={28} /> </div>
+                <h3 className="mb-3 text-lg font-bold text-slate-900">  Structured Options </h3>
+                <p className="text-sm leading-7 text-slate-600"> Keep every suggestion organized in one place so participants can easily explore and compare their choices. </p>
+            </div>
+            <div className="rounded-2xl border border-slate-200 bg-white p-7 transition duration-300 hover:-translate-y-1 hover:border-indigo-300 hover:shadow-lg">
+                <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-xl bg-indigo-100 text-indigo-600">  <MessagesSquare size={28} /> </div>
+                <h3 className="mb-3 text-lg font-bold text-slate-900">  Focused Discussion </h3>
+                <p className="text-sm leading-7 text-slate-600"> Bring everyone's thoughts together through organized comments and meaningful conversations around each decision. </p>
+            </div>
+            <div className="rounded-2xl border border-slate-200 bg-white p-7 transition duration-300 hover:-translate-y-1 hover:border-indigo-300 hover:shadow-lg">
+                <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-xl bg-indigo-100 text-indigo-600"> <ChartNoAxesColumnIncreasing size={28} /> </div>
+                <h3 className="mb-3 text-lg font-bold text-slate-900"> Transparent Results </h3>
+                <p className="text-sm leading-7 text-slate-600"> Follow participation, view vote breakdowns and see which options are receiving the most support.</p>
+            </div>
+            <div className="rounded-2xl border border-slate-200 bg-white p-7 transition duration-300 hover:-translate-y-1 hover:border-indigo-300 hover:shadow-lg">
+                <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-xl bg-indigo-100 text-indigo-600"> <ShieldCheck size={28} /></div>
+                <h3 className="mb-3 text-lg font-bold text-slate-900"> Creator Controls </h3>
+                <p className="text-sm leading-7 text-slate-600"> Give room creators the ability to manage their decisions, moderate participation and finalize outcomes. </p>
+            </div>
+        </div>
+    </div>
 </section>
 
 </div>
