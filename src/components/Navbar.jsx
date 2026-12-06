@@ -14,7 +14,6 @@ return (
     <div className="flex items-center gap-8">
      <Link to="/" className="text-base font-medium text-slate-600 transition hover:text-indigo-600"> Home </Link>
      <Link to="/about" className="text-base font-medium text-slate-600 transition hover:text-indigo-600"> About </Link>
-     <Link to="/howitworks" className="text-base font-medium text-slate-600 transition hover:text-indigo-600"> How It Works</Link>
      <Link to="/contact" className="text-base font-medium text-slate-600 transition hover:text-indigo-600">Contact </Link>
     </div>
 

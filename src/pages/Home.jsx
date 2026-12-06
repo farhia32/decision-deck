@@ -1,9 +1,9 @@
 import { Link } from 'react-router-dom'
-import { ArrowRight, Users, MessageCircle, CircleCheck, Sparkles,} from 'lucide-react'
+import { ArrowRight, Users, MessageCircle, CircleCheck, Sparkles, CircleCheckBig, } from 'lucide-react'
 
 function Home() {
 return (
-   <main className="bg-slate-50">
+   <div className="bg-slate-50">
 
 <section className="px-6 pt-10 pb-20 md:pt-14 md:pb-24">
   <div className="mx-auto grid max-w-7xl items-start gap-12 md:grid-cols-2"><div>
@@ -12,7 +12,7 @@ return (
     <p className="mb-8 max-w-xl text-base leading-8 text-slate-600 md:text-lg"> DecisionDeck turns endless group chats into clear, organized decision rooms. Suggest options, invite participants, collect votes, discuss trade-offs, and lock in a final choice everyone can stand behind.</p>
       <div className="flex flex-wrap items-center gap-4">
         <Link to="/register" className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-6 py-3 font-semibold text-white shadow-sm transition hover:bg-indigo-700"> Get Started<ArrowRight size={18} /></Link>
-        <a href="/howitworks" className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-6 py-3 font-semibold text-slate-700 transition hover:bg-slate-100"> See How It Works</a>
+        <a href="#how-it-works" className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-6 py-3 font-semibold text-slate-700 transition hover:bg-slate-100"> See How It Works</a>
     </div>
   <div className="mt-8 flex flex-wrap gap-5 text-sm text-slate-500">
     <span className="flex items-center gap-2"><CircleCheck size={16} className="text-green-600"/> Free to start </span>
@@ -94,7 +94,105 @@ return (
 </div>
 </section>
 
-    </main>
+<section id="how-it-works" className="bg-white px-6 py-20 md:py-24">
+ <div className="mx-auto max-w-7xl">
+   <div className="mb-12">
+    <h2 className="mb-3 text-3xl font-bold text-slate-900"> How It Works</h2>
+    <p className="max-w-2xl text-base leading-7 text-slate-500"> Three simple steps to move any group from open-ended debate to a clear decision. </p>
+</div>
+
+ <div className="grid gap-6 md:grid-cols-3">
+    <div className="rounded-2xl border border-slate-300 bg-slate-100 p-5 transition hover:-translate-y-1 hover:border-indigo-300 hover:shadow-lg">
+    <div className="mb-5 flex h-40 items-center justify-center rounded-xl border border-indigo-100 bg-white p-5">
+    <div className="w-full max-w-xs rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+ <div className="mb-3 flex items-center justify-between">
+    <span className="text-xs font-semibold text-slate-700"> New decision room </span>
+        <span className="text-indigo-600"> + </span>
+</div>
+   <div className="mb-3 space-y-2">
+    <div className="h-2 w-3/4 rounded-full bg-indigo-200" />
+    <div className="h-2 w-full rounded-full bg-indigo-100" />
+    <div className="h-2 w-1/2 rounded-full bg-indigo-100" />
+</div>
+<div className="rounded-lg bg-indigo-600 px-4 py-2 text-center text-xs font-semibold text-white"> Create Room </div>
+</div>
+</div>
+    <h3 className="mb-2 text-lg font-bold text-slate-900"> 1. Create a decision room </h3>
+    <p className="text-sm leading-6 text-slate-500"> Set your decision question, add context, and set an optional voting deadline in under a minute.</p>
+</div>
+
+ <div className="rounded-2xl border border-slate-300 bg-slate-100 p-5 transition hover:-translate-y-1 hover:border-indigo-300 hover:shadow-lg">
+    <div className="mb-5 flex h-40 items-center justify-center rounded-xl border border-indigo-100 bg-white p-5">
+        <div className="w-full max-w-xs space-y-3">
+        <div className="flex items-center gap-3 rounded-lg border border-indigo-200 bg-white p-3 shadow-sm">
+        <div className="flex h-7 w-7 items-center justify-center rounded-full bg-indigo-100"> <CircleCheckBig size={16} className="text-indigo-600" />
+    </div>
+    <div className="h-2 flex-1 rounded-full bg-slate-200" />
+    <div className="h-3 w-3 rounded-full bg-indigo-500" />
+</div>
+    <div className="flex items-center gap-3 rounded-lg border border-slate-200 bg-white p-3">
+   <div className="h-7 w-7 rounded-full bg-slate-100" />
+    <div className="h-2 flex-1 rounded-full bg-slate-200" />
+    <div className="h-3 w-3 rounded-full bg-indigo-300" />
+</div>
+    <div className="flex items-center gap-3 rounded-lg border border-slate-200 bg-white p-3">
+    <div className="h-7 w-7 rounded-full bg-slate-100" />
+    <div className="h-2 flex-1 rounded-full bg-slate-200" />
+    <div className="h-3 w-3 rounded-full bg-indigo-300" />
+</div>
+</div>
+    </div>
+    <h3 className="mb-2 text-lg font-bold text-slate-900">2. Invite people and collect votes</h3>
+    <p className="text-sm leading-6 text-slate-500">Share a short invitation code so participants can suggest options, discuss pros and cons, and cast their vote.</p>
+</div>
+
+
+
+<div className="rounded-2xl border border-slate-300 bg-slate-100 p-5 transition hover:-translate-y-1 hover:border-indigo-300 hover:shadow-lg">
+    <div className="mb-5 flex h-40 items-center justify-center rounded-xl border border-indigo-200 bg-white p-5">
+        <div className="flex w-full max-w-xs items-center gap-4">
+            <div className="relative flex h-24 w-24 shrink-0 items-center justify-center rounded-full border-[10px] border-indigo-600 bg-indigo-50">
+            <div className="absolute inset-[-10px] rotate-45 rounded-full border-[10px] border-transparent border-l-green-500 border-t-green-500" />
+            <span className="text-base font-bold text-indigo-700">80%</span>
+            </div>
+    <div className="flex-1 space-y-3">
+<div>
+        <div className="mb-1 flex justify-between text-xs font-semibold text-slate-700">
+            <span>Leading</span>
+            <span>80%</span>
+        </div>
+    <div className="h-3 w-full overflow-hidden rounded-full bg-slate-200">
+    <div className="h-full w-4/5 rounded-full bg-green-500" />
+</div>
+</div>
+    <div>
+        <div className="mb-1 flex justify-between text-xs font-semibold text-slate-700">
+            <span>Option 2</span>
+            <span>60%</span>
+        </div>
+    <div className="h-3 w-full overflow-hidden rounded-full bg-slate-200">
+    <div className="h-full w-3/5 rounded-full bg-indigo-500" />
+</div>
+</div>
+        <div>
+        <div className="mb-1 flex justify-between text-xs font-semibold text-slate-700">
+        <span>Option 3</span>
+        <span>30%</span>
+        </div>
+    <div className="h-3 w-full overflow-hidden rounded-full bg-slate-200">
+    <div className="h-full w-[30%] rounded-full bg-violet-400" />
+    </div>
+    </div>
+</div>
+        </div>
+    </div>
+    <h3 className="mb-2 text-lg font-bold text-slate-900">3. View results and make a decision</h3>
+    <p className="text-sm leading-6 text-slate-500">Close voting when everyone has weighed in, see the winning option clearly, and archive the finalized outcome.</p>
+</div>
+</div>
+</div>
+</section>
+</div>
 )
 }
 
