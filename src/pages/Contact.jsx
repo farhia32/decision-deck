@@ -1,4 +1,4 @@
-import { MessageCircle, Headphones, Lightbulb } from 'lucide-react'
+import { MessageCircle, Headphones, Lightbulb , Send } from 'lucide-react'
 
 function Contact() {
  return (
@@ -46,9 +46,59 @@ function Contact() {
  </div>
  </div>
 </section>
+
+<section className="bg-slate-50 px-6 py-20 md:py-24">
+  <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-2 lg:items-start">
+        <div className="pt-4">
+        <span className="mb-4 inline-block text-sm font-semibold uppercase tracking-wider text-indigo-600">SEND US A MESSAGE </span>
+        <h2 className="mb-6 text-3xl font-bold tracking-tight text-slate-900 md:text-4xl"> We'd Love to Hear From You. </h2>
+         <p className="mb-8 max-w-lg text-base leading-8 text-slate-600"> Have a question, encountered an issue, or simply want to share your thoughts? Fill out the form and tell us what's on your mind. </p>
+
+  <div className="rounded-2xl border border-indigo-100 bg-indigo-50 p-6">
+        <h3 className="mb-2 text-lg font-semibold text-slate-900"> Every message matters. </h3>
+        <p className="text-sm leading-7 text-slate-600"> Your feedback helps us create a better decision-making experience for everyone. </p>
+ </div>
+     </div>
+
+    <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-9">
+     <form onSubmit={(event) => event.preventDefault()} className="space-y-6">
+     <div>
+     <label htmlFor="name" className="mb-2 block text-sm font-semibold text-slate-700"> Full Name </label>
+     <input type="text" id="name" name="name" placeholder="Enter your full name" className="w-full rounded-lg border border-slate-300 px-4 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"/>
+    </div>
+
+     <div>
+     <label htmlFor="email" className="mb-2 block text-sm font-semibold text-slate-700"> Email Address </label>
+     <input type="email" id="email" name="email" placeholder="you@example.com" className="w-full rounded-lg border border-slate-300 px-4 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"/>
+ </div>
+
+    <div>
+     <label htmlFor="subject" className="mb-2 block text-sm font-semibold text-slate-700"> Subject </label>
+    <select id="subject" name="subject" defaultValue="" className="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm text-slate-700 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100">
+         <option value="" disabled>Select a subject</option>
+         <option value="general">General Enquiry</option>
+         <option value="support">Technical Support</option>
+         <option value="feedback">Feedback & Suggestions</option>
+         <option value="other">Other</option>
+ </select>
+</div>
+
+    <div>
+     <label htmlFor="message" className="mb-2 block text-sm font-semibold text-slate-700"> Your Message</label>
+     <textarea id="message" name="message" rows="5" placeholder="Tell us how we can help..." className="w-full resize-none rounded-lg border border-slate-300 px-4 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100" ></textarea>
+ </div>
+
+    <button type="submit" className="flex w-full items-center justify-center gap-2 rounded-lg bg-indigo-600 px-6 py-3.5 font-semibold text-white transition hover:bg-indigo-700"> Send Message
+        <Send size={18} />
+     </button>
+ </form>
+     </div>
+    </div>
+</section>
+
 </div>
  
-    )
+)
 }
 
 export default Contact
