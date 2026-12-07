@@ -1,6 +1,10 @@
-import { MessageCircle, Headphones, Lightbulb , Send } from 'lucide-react'
+import { MessageCircle, Headphones, Lightbulb , Send, Plus, } from 'lucide-react'
+import { useState } from 'react'
 
 function Contact() {
+    
+const [openFaq, setOpenFaq] = useState(null)
+
  return (
     <div>
  <section className="bg-slate-50 px-6 py-16 md:py-24">
@@ -93,6 +97,59 @@ function Contact() {
      </button>
  </form>
      </div>
+    </div>
+</section>
+
+<section className="bg-white px-6 py-20 md:py-24">
+    <div className="mx-auto max-w-4xl">
+   <div className="mb-12 text-center">
+        <span className="mb-4 inline-block text-sm font-semibold uppercase tracking-wider text-indigo-600"> GOT QUESTIONS? </span>
+        <h2 className="mb-4 text-3xl font-bold tracking-tight text-slate-900 md:text-4xl"> Frequently Asked Questions </h2>
+        <p className="mx-auto max-w-2xl text-base leading-8 text-slate-600"> Find quick answers to some of the most common questions about using DecisionDeck. </p>
+    </div>
+
+   <div className="space-y-4">
+ {[
+ {
+   question: 'What is DecisionDeck?',
+   answer: 'DecisionDeck is a collaborative platform that helps individuals and groups organize choices, discuss alternatives, and make decisions together.'
+},
+{
+   question: 'How do I create a decision room?',
+   answer: 'Create an account, sign in, and use your dashboard to create a decision room. You can add your question, provide details, and invite others to participate.'
+},
+{
+  question: 'How can I invite others to my decision room?',
+  answer: 'Each decision room has a unique invitation code that you can share with other participants so they can join the discussion.'
+ },
+ {
+  question: 'Can participants vote on different options?',
+   answer: 'Yes. Participants can review the available options and cast their votes. Each participant is allowed one vote per decision.'
+ },
+ {
+   question: 'How does the AI Assistant help?',
+    answer: 'The AI Assistant can suggest possible options, compare alternatives, and summarize discussion points to help participants understand their choices.'
+},
+ {
+    question: 'Does the AI Assistant make the final decision?',
+     answer: 'No. The AI Assistant provides helpful insights, but the final decision always belongs to the people participating in the room.'
+}
+].map((faq, index) => (
+    <div key={index} className="overflow-hidden rounded-xl border border-slate-200 bg-slate-50" >
+       <button type="button" onClick={() => setOpenFaq(openFaq === index ? null : index)} className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left">
+         <span className="font-semibold text-slate-900"> {faq.question} </span>
+        <Plus size={20}
+         className={`shrink-0 text-indigo-600 transition-transform ${openFaq === index ? 'rotate-45' : ''}`}/>
+</button>
+
+{openFaq === index && (
+     <div className="border-t border-slate-200 px-6 py-5">
+      <p className="text-sm leading-7 text-slate-600"> {faq.answer} </p>
+     </div>
+ )}
+ </div>
+ ))}
+ </div>
     </div>
 </section>
 
