@@ -272,7 +272,7 @@ return (
             <h2 className="mx-auto mb-6 max-w-3xl text-3xl font-bold tracking-tight text-slate-900 md:text-5xl"> Ready to make your next group decision? </h2>
             <p className="mx-auto mb-9 max-w-2xl text-base leading-8 text-slate-600 md:text-lg"> Bring everyone together, compare your options and make decisions with confidence. Your next great group decision starts here. </p>
             <div className="flex flex-wrap items-center justify-center gap-4">
-                <Link to="/register" className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-7 py-3 font-semibold text-white transition hover:bg-indigo-700"> Get Started Free <ArrowRight size={18} /> </Link>
+                <Link to="/register" className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-7 py-3 font-semibold text-white transition hover:bg-indigo-700"> Get Started  <ArrowRight size={18} /> </Link>
                 <Link to="/login" className="rounded-lg border border-indigo-200 bg-white px-7 py-3 font-semibold text-indigo-700 transition hover:bg-indigo-100">  Login </Link>
             </div>
             <p className="mt-7 text-sm text-slate-500">  Simple group decisions start here. </p>

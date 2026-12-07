@@ -134,6 +134,21 @@ return (
     </div>
     </div>
 </section>
+
+<section className="bg-slate-50 px-6 py-20 md:py-24">
+ <div className="mx-auto max-w-7xl">
+     <div className="overflow-hidden rounded-3xl border border-indigo-100 bg-indigo-50 px-6 py-16 text-center md:px-16">
+         <span className="mb-5 inline-block rounded-full border border-indigo-200 bg-white px-4 py-2 text-sm font-semibold text-indigo-600">  READY TO DECIDE? </span>
+         <h2 className="mx-auto mb-6 max-w-3xl text-3xl font-bold tracking-tight text-slate-900 md:text-5xl"> Ready to Make Your Next Group Decision? </h2>
+         <p className="mx-auto mb-9 max-w-2xl text-base leading-8 text-slate-600 md:text-lg"> Bring everyone together, compare your options and make decisions with confidence. Your next great group decision starts here. </p>
+     <div className="flex flex-wrap items-center justify-center gap-4">
+         <Link to="/register" className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-7 py-3 font-semibold text-white transition hover:bg-indigo-700"> Get Started  <ArrowRight size={18} /> </Link>
+        <Link to="/login" className="rounded-lg border border-indigo-200 bg-white px-7 py-3 font-semibold text-indigo-700 transition hover:bg-indigo-100"> Login </Link>
+ </div>
+          <p className="mt-7 text-sm text-slate-500"> Simple group decisions start here. </p>
+     </div>
+    </div>
+</section>
      </div>
 )
 }
