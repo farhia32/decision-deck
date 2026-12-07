@@ -3,16 +3,16 @@ import MainLayout from './layouts/MainLayout'
 import Home from './pages/Home'
 import About from './pages/About'
 import Contact from './pages/Contact'
+import Login from './pages/Login'
 
 function App() {
 return (
- <MainLayout>
-   <Routes>
-      <Route path="/" element={<Home />} />
-      <Route path="/about" element={<About />} />
-      <Route path="/contact" element={<Contact />} />
-  </Routes>
- </MainLayout>
+  <Routes>
+    <Route path="/" element={<MainLayout><Home /></MainLayout>} />
+    <Route path="/about" element={<MainLayout><About /></MainLayout>} />
+    <Route path="/contact" element={<MainLayout><Contact /></MainLayout>} />
+    <Route path="/login" element={<Login />} />
+   </Routes>
   )
 }
 
