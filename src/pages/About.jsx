@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { ArrowRight, Users, Lightbulb } from 'lucide-react'
 import aboutHero from '../assets/images/about-hero.jpg'
 import aboutProblem from '../assets/images/about-problem.jpg'
+import aboutMission from '../assets/images/about-mission.jpg'
 
 function About() {
 return (
@@ -37,7 +38,7 @@ return (
      </section>
 
  <section className="bg-white px-6 py-16 md:py-20">
-    <div className="mx-auto grid max-w-7xl items-center gap-12 md:grid-cols-2">
+    <div className="mx-auto grid max-w-7xl items-start gap-12 md:grid-cols-2">
     <div className="overflow-hidden rounded-3xl border border-slate-200 shadow-sm">
             <img src={aboutProblem} alt="A group discussing ideas and working through different opinions" className="h-[320px] w-full object-cover md:h-[420px]" />
         </div>
@@ -71,6 +72,35 @@ return (
 </div>
  </div>
  </div>
+</section>
+
+<section className="bg-slate-50 px-6 py-16 md:py-20">
+ <div className="mx-auto max-w-7xl">
+     <div className="mx-auto mb-12 max-w-3xl text-center">
+        <span className="mb-4 inline-block rounded-full border border-indigo-200 bg-indigo-50 px-4 py-2 text-sm font-semibold text-indigo-600"> OUR PURPOSE </span>
+            <h2 className="mb-5 text-3xl font-bold tracking-tight text-slate-900 md:text-4xl"> Bringing People Together Through Better Decisions. </h2>
+            <p className="text-base leading-8 text-slate-600"> We believe better decisions happen when people have the space and tools to share ideas, understand different perspectives and make choices together.</p>
+ </div>
+     <div className="grid items-center gap-12 md:grid-cols-2">
+         <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
+          <img src={aboutMission} alt="People collaborating and sharing ideas around a laptop" className="h-[320px] w-full object-cover md:h-[400px]" />
+         </div>
+     <div className="space-y-6">
+         <div className="rounded-2xl border border-indigo-100 bg-white p-6 shadow-sm">
+             <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-indigo-100 text-indigo-600"> <Lightbulb size={24} />
+     </div>
+        <h3 className="mb-3 text-xl font-bold text-slate-900">Our Mission</h3>
+        <p className="text-sm leading-7 text-slate-600"> To simplify group decision-making by providing one organized space where people can suggest ideas, discuss options and vote with confidence.</p>
+ </div>
+    <div className="rounded-2xl border border-indigo-100 bg-white p-6 shadow-sm">
+         <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-indigo-100 text-indigo-600"><Users size={24} /> </div>
+                    
+    <h3 className="mb-3 text-xl font-bold text-slate-900">Our Vision</h3>
+    <p className="text-sm leading-7 text-slate-600"> To create a world where making decisions together feels simple, inclusive and productive, no matter the size of the group.</p>
+    </div>
+    </div>
+</div>
+</div>
 </section>
      </div>
 )
