@@ -1,8 +1,9 @@
-import { MessageCircle, Headphones, Lightbulb , Send, Plus, } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { MessageCircle, Headphones, Lightbulb , Send, Plus, ArrowRight} from 'lucide-react'
 import { useState } from 'react'
 
 function Contact() {
-    
+
 const [openFaq, setOpenFaq] = useState(null)
 
  return (
@@ -153,6 +154,25 @@ const [openFaq, setOpenFaq] = useState(null)
     </div>
 </section>
 
+<section className="bg-slate-50 px-6 py-20 md:py-24">
+ <div className="mx-auto max-w-7xl">
+     <div className="overflow-hidden rounded-3xl border border-indigo-100 bg-indigo-50 px-6 py-16 text-center md:px-16">
+            <span className="mb-5 inline-block rounded-full border border-indigo-200 bg-white px-4 py-2 text-sm font-semibold text-indigo-600"> LET'S MAKE IT HAPPEN </span>
+            <h2 className="mx-auto mb-6 max-w-3xl text-3xl font-bold tracking-tight text-slate-900 md:text-5xl"> Your Next Great Decision Starts Here. </h2>
+            <p className="mx-auto mb-9 max-w-2xl text-base leading-8 text-slate-600 md:text-lg"> Bring your ideas together, invite others into the conversation, and turn group discussions into confident decisions with DecisionDeck. </p>
+
+ <div className="flex flex-wrap items-center justify-center gap-4">
+   <Link to="/register" className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-7 py-3 font-semibold text-white transition hover:bg-indigo-700"> Get Started 
+     <ArrowRight size={18} />
+ </Link>
+
+  <Link to="/about" className="rounded-lg border border-indigo-200 bg-white px-7 py-3 font-semibold text-indigo-700 transition hover:bg-indigo-100"> Learn More </Link>
+</div>
+
+     <p className="mt-7 text-sm text-slate-500"> Better conversations. Better decisions. Together. </p>
+        </div>
+    </div>
+</section>
 </div>
  
 )
