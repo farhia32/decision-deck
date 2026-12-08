@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Eye, EyeOff } from 'lucide-react'
+import { Eye, EyeOff, ArrowRight } from 'lucide-react'
 import AuthLayout from '../layouts/AuthLayout'
 
 function Register() {
@@ -44,6 +44,10 @@ return (
      </button>
     </div>
 </div>
+
+<button type="submit"className="flex w-full items-center justify-center gap-2 rounded-lg bg-indigo-600 px-6 py-3.5 font-semibold text-white transition hover:bg-indigo-700">
+Create Account <ArrowRight size={18} />
+</button>
 
 </AuthLayout>
     )
