@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { useState } from 'react'
 import { Eye, EyeOff, ArrowRight } from 'lucide-react'
 import AuthLayout from '../layouts/AuthLayout'
@@ -55,6 +56,10 @@ return (
 <button type="submit"className="flex w-full items-center justify-center gap-2 rounded-lg bg-indigo-600 px-6 py-3.5 font-semibold text-white transition hover:bg-indigo-700">
 Create Account <ArrowRight size={18} />
 </button>
+
+<p className="mt-8 text-center text-sm text-slate-600">
+    Already have an account?{' '}
+<Link to="/login" className="font-semibold text-indigo-600 transition hover:text-indigo-700" > Sign in </Link></p>
 
 </AuthLayout>
     )
