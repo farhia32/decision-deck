@@ -3,13 +3,15 @@ import { Eye, EyeOff } from 'lucide-react'
 import AuthLayout from '../layouts/AuthLayout'
 
 function Register() {
-const [showPassword, setShowPassword] = useState(false)   
+const [showPassword, setShowPassword] = useState(false)  
+const [showConfirmPassword, setShowConfirmPassword] = useState(false)
+
 return (
   <AuthLayout>
      <div className="mb-8">
-            <span className="mb-4 inline-block rounded-full border border-indigo-100 bg-indigo-50 px-4 py-2 text-sm font-semibold text-indigo-600">  GET STARTED </span>
-            <h2 className="mb-3 text-3xl font-bold tracking-tight text-slate-900"> Create your account </h2>
-            <p className="text-sm leading-7 text-slate-600"> Join DecisionDeck and start making better decisions together. </p>
+         <span className="mb-4 inline-block rounded-full border border-indigo-100 bg-indigo-50 px-4 py-2 text-sm font-semibold text-indigo-600">  GET STARTED </span>
+         <h2 className="mb-3 text-3xl font-bold tracking-tight text-slate-900"> Create your account </h2>
+         <p className="text-sm leading-7 text-slate-600"> Join DecisionDeck and start making better decisions together. </p>
      </div>
 
 <div className="mb-5">
@@ -22,7 +24,6 @@ return (
     <input type="email" id="email" name="email" placeholder="Enter your email address" autoComplete="email" required className="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"/>
 </div>
 
-
 <div className="mb-5">
     <label htmlFor="password" className="mb-2 block text-sm font-semibold text-slate-700"> Password </label>
     <div className="relative">
@@ -34,6 +35,15 @@ return (
     </div>
 </div>
 
+<div className="mb-5">
+    <label htmlFor="confirmPassword" className="mb-2 block text-sm font-semibold text-slate-700"> Confirm Password </label>
+    <div className="relative">
+     <input type={showConfirmPassword ? 'text' : 'password'} id="confirmPassword" name="confirmPassword" placeholder="Confirm your password" autoComplete="new-password" required className="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 pr-12 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"/>
+     <button type="button" onClick={() => setShowConfirmPassword(!showConfirmPassword)} className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 transition hover:text-indigo-600" aria-label={showConfirmPassword ? 'Hide password' : 'Show password'} >
+       {showConfirmPassword ? <EyeOff size={19} /> : <Eye size={19} />}
+     </button>
+    </div>
+</div>
 
 </AuthLayout>
     )
