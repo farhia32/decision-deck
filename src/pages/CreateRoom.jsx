@@ -40,6 +40,44 @@ return (
  </form>
 </section>
 
+<div className="border-t border-slate-200 pt-6">
+<h3 className="mb-5 text-base font-bold text-slate-900"> Voting & Room Settings</h3>
+
+ <div className="mb-6 max-w-sm">
+ <label htmlFor="deadline" className="mb-2 block text-sm font-semibold text-slate-700"> Voting Deadline <span className="font-normal text-slate-400">(Optional)</span></label>
+  <input type="date" id="deadline" name="deadline" className="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm text-slate-700 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"/>
+  <p className="mt-2 text-xs text-slate-500"> Set the date when voting should close.</p>
+</div>
+
+  <fieldset className="mb-6">
+  <legend className="mb-3 text-sm font-semibold text-slate-700"> Invitation Access <span className="text-rose-500">*</span></legend>
+
+    <div className="grid gap-4 sm:grid-cols-2">
+    <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-indigo-200 bg-indigo-50/50 p-4">
+    <input type="radio" name="access" value="public" defaultChecked className="mt-1 h-4 w-4 accent-indigo-600"/>
+    <span>
+    <span className="block text-sm font-semibold text-slate-900"> Anyone with the invitation code can join </span>
+     <span className="mt-1 block text-xs leading-5 text-slate-500"> Best for quick group polls and open team decisions.</span>
+ </span>
+</label>
+
+ <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-slate-200 p-4 transition hover:border-indigo-200">
+ <input type="radio" name="access" value="private" className="mt-1 h-4 w-4 accent-indigo-600"/>
+    <span>
+    <span className="block text-sm font-semibold text-slate-900"> Only invited participants can join </span>
+    <span className="mt-1 block text-xs leading-5 text-slate-500"> Restrict access to approved participants only.</span>
+</span>
+</label>
+</div>
+</fieldset>
+
+ <label className="flex cursor-pointer items-start gap-3">
+ <input type="checkbox" name="allowSuggestions" defaultChecked className="mt-1 h-4 w-4 rounded border-slate-300 accent-indigo-600"/>
+ <span className="text-sm font-medium text-slate-700"> Allow participants to suggest new options
+ <span className="mt-1 block text-xs font-normal text-slate-500"> Participants can contribute their own ideas to the decision room.</span></span>
+ </label>
+</div>
+
 </div>
 </div>
 )
