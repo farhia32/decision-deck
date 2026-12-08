@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { LayoutDashboard,  KeyRound , Clock3, CheckCircle2,  Users, ArrowRight, Plus  } from 'lucide-react'
+import { LayoutDashboard,  KeyRound , Clock3, CheckCircle2,  Users, ArrowRight  } from 'lucide-react'
 
 function Dashboard() { 
 return (
@@ -79,31 +79,19 @@ return (
     </div>
 </section>
 
-
 <section className="mt-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-    <div>
-        <h2 className="text-lg font-bold text-slate-900"> Quick Actions</h2>
-        <p className="mt-1 text-sm text-slate-500"> Get started with your next decision. </p>
-    </div>
-
-    <div className="mt-6 grid gap-4 sm:grid-cols-2">
-        <Link to="/create-room" className="flex items-center gap-4 rounded-xl border border-slate-200 p-5 transition hover:border-indigo-300 hover:bg-indigo-50/50" >
-         <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600"> <Plus size={22} /> </div>
- <div>
-     <p className="font-semibold text-slate-900">Create a Room</p>
-     <p className="mt-1 text-sm text-slate-500">Start a new group decision</p>
+ <div className="mb-6">
+     <h2 className="text-lg font-bold text-slate-900">Recently Completed Decisions</h2>
+     <p className="mt-1 text-sm text-slate-500">Look back at decisions your groups have finalized.</p>
  </div>
-     <ArrowRight size={18} className="ml-auto text-slate-400" /></Link>
 
-  <Link to="/join-room" className="flex items-center gap-4 rounded-xl border border-slate-200 p-5 transition hover:border-indigo-300 hover:bg-indigo-50/50">
-    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-slate-600"><Users size={22} /> </div>
-    <div>
-     <p className="font-semibold text-slate-900">Join a Room</p>
-     <p className="mt-1 text-sm text-slate-500">Enter an invitation code</p>
-   </div>
-    <ArrowRight size={18} className="ml-auto text-slate-400" /></Link>
+  <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-slate-300 px-6 py-12 text-center">
+    <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-emerald-50 text-emerald-600"> <CheckCircle2 size={26} /></div>
+     <h3 className="font-semibold text-slate-900">No completed decisions yet</h3>
+     <p className="mt-2 max-w-sm text-sm leading-6 text-slate-500"> Once you finalize a decision, it will appear here so you can revisit the results. </p>
     </div>
 </section>
+
  </div>
      </div>
     )
