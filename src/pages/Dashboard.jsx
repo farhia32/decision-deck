@@ -1,4 +1,4 @@
-import { LayoutDashboard, Clock3, CheckCircle2 } from 'lucide-react'
+import { LayoutDashboard, Clock3, CheckCircle2,  Users, ArrowRight  } from 'lucide-react'
 
 function Dashboard() {
 return (
@@ -42,8 +42,26 @@ return (
     </div>
 </section>
 
+<section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+    <div className="mb-6">
+        <h2 className="text-lg font-bold text-slate-900"> Recent Decision Rooms </h2>
+        <p className="mt-1 text-sm text-slate-500"> Keep track of your latest group decisions.</p>
+    </div>
+
+ <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-slate-300 px-6 py-12 text-center">
+  <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-indigo-50 text-indigo-600">
+         <Users size={26} />
+     </div>
+  <h3 className="font-semibold text-slate-900"> No decision rooms yet </h3>
+  <p className="mt-2 max-w-sm text-sm leading-6 text-slate-500"> Your decision rooms will appear here. Create your first room and invite others to participate. </p>
+    <button className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-indigo-600 transition hover:text-indigo-700">
+     Create your first room <ArrowRight size={16} />
+     </button>
+    </div>
+</section>
+
  </div>
-        </div>
+     </div>
     )
 }
 
