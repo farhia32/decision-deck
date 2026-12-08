@@ -3,7 +3,7 @@ import { Layers, Users, Sparkles } from 'lucide-react'
 function AuthLayout({ children }) {
 return (
   <div className="grid min-h-screen bg-white lg:grid-cols-2">
-     <section className="relative hidden overflow-hidden bg-indigo-600 px-12 py-12 text-white lg:flex lg:flex-col lg:justify-between xl:px-20">
+    <section className="relative sticky top-0 hidden h-screen overflow-hidden bg-indigo-600 px-12 py-12 text-white lg:flex lg:flex-col lg:justify-between xl:px-20">
         <div className="absolute -right-32 -top-32 h-96 w-96 rounded-full bg-indigo-500 opacity-50"></div>
         <div className="absolute -bottom-40 -left-32 h-96 w-96 rounded-full bg-indigo-700 opacity-60"></div>
 
