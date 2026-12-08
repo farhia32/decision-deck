@@ -1,8 +1,7 @@
 import { Link } from 'react-router-dom'
 import { LayoutDashboard, Clock3, CheckCircle2,  Users, ArrowRight, Plus  } from 'lucide-react'
 
-function Dashboard() {
-    
+function Dashboard() { 
 return (
   <div className="min-h-screen bg-slate-50 px-6 py-10">
   <div className="mx-auto max-w-7xl">
@@ -87,8 +86,6 @@ return (
     <ArrowRight size={18} className="ml-auto text-slate-400" /></Link>
     </div>
 </section>
-
-
  </div>
      </div>
     )
