@@ -8,6 +8,7 @@ import Register from './pages/Register'
 import ForgotPassword from './pages/ForgotPassword'
 import Dashboard from './pages/Dashboard'
 import CreateRoom from './pages/CreateRoom'
+import AppLayout from './layouts/AppLayout'
 
 function App() {
 return (
@@ -18,8 +19,8 @@ return (
     <Route path="/login" element={<Login />} />
     <Route path="/register" element={<Register />} />
     <Route path="/forgot-password" element={<ForgotPassword />} />
-    <Route path="/dashboard" element={<Dashboard />} />
-    <Route path="/create-room" element={<CreateRoom />} />
+    <Route path="/dashboard" element={<AppLayout> <Dashboard /> </AppLayout>}/>
+    <Route path="/create-room" element={ <AppLayout><CreateRoom /> </AppLayout> }/>
    </Routes>
   )
 }

@@ -62,8 +62,8 @@ isActive ? 'bg-indigo-50 text-indigo-600' : 'text-slate-600 hover:bg-slate-50 ho
 <main className="min-h-screen">
  {children}
 </main>
-            </div>
-        </div>
+</div>
+</div>
     )
 }
 
