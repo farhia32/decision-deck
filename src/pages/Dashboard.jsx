@@ -3,15 +3,14 @@ import { LayoutDashboard,  KeyRound , Clock3, CheckCircle2,  Users, ArrowRight  
 
 function Dashboard() { 
 return (
-  <div className="min-h-screen bg-slate-50 px-6 py-10">
-  <div className="mx-auto max-w-7xl">
+  <div className="mx-auto max-w-6xl px-6 py-10">
 <section className="mb-10 flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
     <div>
         <p className="mb-2 text-sm font-semibold text-indigo-600"> YOUR WORKSPACE </p>
          <h1 className="text-3xl font-bold tracking-tight text-slate-900"> Welcome back! </h1>
         <p className="mt-2 text-slate-600"> Here's an overview of your decisions and activities.</p>
     </div >
-    <div className="flex items-center gap-4">
+    <div className="flex items-start gap-4">
       <Link to="/join-room"  className="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-5 py-3 font-semibold text-slate-700 transition hover:border-indigo-300 hover:bg-indigo-50"><KeyRound size={16}/> Join Room</Link>
     <Link to="/create-room" className="inline-flex items-center justify-center gap-2 rounded-lg bg-indigo-600 px-5 py-3 font-semibold text-white transition hover:bg-indigo-700"> Create a Decision </Link>
     </div>
@@ -93,7 +92,7 @@ return (
 </section>
 
  </div>
-     </div>
+     
     )
 }
 
