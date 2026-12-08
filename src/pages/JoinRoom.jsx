@@ -1,11 +1,10 @@
-import { KeyRound } from 'lucide-react'
+import {Link} from 'react-router-dom'
 
 function JoinRoom() {
 return (
 <div className="mx-auto max-w-4xl px-6 py-10">
 
   <div className="mb-10">
-    <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600"> <KeyRound size={25} /></div>
     <p className="mb-2 text-sm font-semibold text-indigo-600"> JOIN A DECISION ROOM </p>
    <h1 className="text-3xl font-bold tracking-tight text-slate-900"> Your voice belongs at the table. </h1>
    <p className="mt-2 max-w-2xl text-base leading-7 text-slate-600"> Enter the invitation code shared with you to join a group decision, share your ideas and cast your vote. </p>
@@ -28,6 +27,16 @@ return (
     Join Decision Room
  </button>
 </form>
+</section>
+
+<section className="mt-6 rounded-2xl border border-indigo-100 bg-indigo-50/60 p-6">
+ <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+<div>
+ <h2 className="font-bold text-slate-900">Don't have an invitation code?</h2>
+ <p className="mt-1 text-sm leading-6 text-slate-600"> Ask the person who created the decision room to share their invitation code with you. </p>
+</div>
+    <Link to="/dashboard" className="inline-flex shrink-0 items-center justify-center rounded-lg border border-indigo-200 bg-white px-5 py-3 text-sm font-semibold text-indigo-600 transition hover:bg-indigo-100">Back to Dashboard </Link>
+</div>
 </section>
 
 </div>
