@@ -31,6 +31,14 @@ return (
 </div>
 </section>
 
+<section className="rounded-2xl border border-slate-200 bg-white px-6 py-16 text-center shadow-sm">
+    <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600"><FolderOpen size={30} /></div>
+    <h2 className="text-xl font-bold text-slate-900"> No decision rooms yet </h2>
+    <p className="mx-auto mt-3 max-w-md text-sm leading-6 text-slate-500"> You haven't created any decision rooms. Start a new room, invite your group, and make decisions together. </p>
+    <Link to="/create-room" className="mt-7 inline-flex items-center justify-center gap-2 rounded-lg bg-indigo-600 px-6 py-3 text-sm font-semibold text-white transition hover:bg-indigo-700"> <Plus size={18} /> Create Your First Room </Link>
+</section>
+
+
 </div>
     )
 }
