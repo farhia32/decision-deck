@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { LayoutDashboard, Clock3, CheckCircle2,  Users, ArrowRight, Plus  } from 'lucide-react'
+import { LayoutDashboard,  KeyRound , Clock3, CheckCircle2,  Users, ArrowRight, Plus  } from 'lucide-react'
 
 function Dashboard() { 
 return (
@@ -10,8 +10,11 @@ return (
         <p className="mb-2 text-sm font-semibold text-indigo-600"> YOUR WORKSPACE </p>
          <h1 className="text-3xl font-bold tracking-tight text-slate-900"> Welcome back! </h1>
         <p className="mt-2 text-slate-600"> Here's an overview of your decisions and activities.</p>
+    </div >
+    <div className="flex items-center gap-4">
+      <Link to="/join-room"  className="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-5 py-3 font-semibold text-slate-700 transition hover:border-indigo-300 hover:bg-indigo-50"><KeyRound size={16}/> Join Room</Link>
+    <Link to="/create-room" className="inline-flex items-center justify-center gap-2 rounded-lg bg-indigo-600 px-5 py-3 font-semibold text-white transition hover:bg-indigo-700"> Create a Decision </Link>
     </div>
-    <button className="inline-flex items-center justify-center gap-2 rounded-lg bg-indigo-600 px-5 py-3 font-semibold text-white transition hover:bg-indigo-700"> Create a Decision </button>
 </section>
 
 <section className="mb-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -42,6 +45,21 @@ return (
         <p className="mt-1 text-sm text-slate-500">Completed Decisions</p>
     </div>
 </section>
+  
+<section className="mb-8 rounded-2xl border border-indigo-100 bg-indigo-50/60 p-6">
+<div className="flex flex-col justify-between gap-5 md:flex-row md:items-center">
+  <div>
+     <h2 className="text-lg font-bold text-slate-900">Have an invitation code?</h2>
+     <p className="mt-1 text-sm text-slate-600">Join a decision room created by someone else.</p>
+  </div>
+ <form onSubmit={(event) => event.preventDefault()} className="flex w-full flex-col gap-3 sm:flex-row md:max-w-lg">
+    <input type="text" placeholder="Enter invitation code" required className="min-w-0 flex-1 rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"/>
+    <button type="submit" className="rounded-lg bg-indigo-600 px-6 py-3 text-sm font-semibold text-white transition hover:bg-indigo-700" >
+     Join Room
+     </button>
+</form>
+</div>
+</section>
 
 <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
     <div className="mb-6">
@@ -55,9 +73,9 @@ return (
      </div>
   <h3 className="font-semibold text-slate-900"> No decision rooms yet </h3>
   <p className="mt-2 max-w-sm text-sm leading-6 text-slate-500"> Your decision rooms will appear here. Create your first room and invite others to participate. </p>
-    <button className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-indigo-600 transition hover:text-indigo-700">
+    <Link  to="/create-room"className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-indigo-600 transition hover:text-indigo-700">
      Create your first room <ArrowRight size={16} />
-     </button>
+     </Link>
     </div>
 </section>
 

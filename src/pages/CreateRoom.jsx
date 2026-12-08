@@ -1,13 +1,10 @@
 import { Link } from 'react-router-dom'
-import { ArrowLeft, PlusCircle } from 'lucide-react'
+import {  PlusCircle } from 'lucide-react'
 
 function CreateRoom() {
 return (
   <div className="min-h-screen bg-slate-50 px-6 py-10">
     <div className="mx-auto max-w-4xl">
-    <Link to="/dashboard" className="mb-8 inline-flex items-center gap-2 text-sm font-medium text-slate-500 transition hover:text-indigo-600">
-     <ArrowLeft size={17} /> Back to Dashboard</Link>
-
 <div className="mb-10">
     <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600"><PlusCircle size={25} /></div>
       <p className="mb-2 text-sm font-semibold text-indigo-600"> CREATE A DECISION ROOM </p>
@@ -39,10 +36,6 @@ return (
      </div>
  </form>
 
- <div className="flex flex-col-reverse gap-3 border-t border-slate-200 pt-6 sm:flex-row sm:justify-end">
-    <Link to="/dashboard" className="rounded-lg border border-slate-300 bg-white px-6 py-3 text-center text-sm font-semibold text-slate-700 transition hover:bg-slate-50">Cancel </Link>
-    <button type="submit" className="inline-flex items-center justify-center gap-2 rounded-lg bg-indigo-600 px-6 py-3 text-sm font-semibold text-white transition hover:bg-indigo-700"> <PlusCircle size={18} /> Create Decision Room </button>
-</div>
 </section>
 
 <div className="border-t border-slate-200 pt-6">
@@ -83,6 +76,10 @@ return (
  </label>
 </div>
 
+<div className="flex flex-col-reverse gap-3 border-t border-slate-200 pt-6 sm:flex-row sm:justify-end">
+    <Link to="/dashboard" className="rounded-lg border border-slate-300 bg-white px-6 py-3 text-center text-sm font-semibold text-slate-700 transition hover:bg-slate-50">Cancel </Link>
+    <button type="submit" className="inline-flex items-center justify-center gap-2 rounded-lg bg-indigo-600 px-6 py-3 text-sm font-semibold text-white transition hover:bg-indigo-700"> <PlusCircle size={18} /> Create Decision Room </button>
+</div>
 </div>
 </div>
 )
