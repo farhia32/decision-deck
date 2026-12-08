@@ -38,6 +38,11 @@ return (
          <textarea id="description" name="description" rows="4" placeholder="Add budget guidelines, dates, or criteria participants should keep in mind before voting..." className="w-full resize-none rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"/>
      </div>
  </form>
+
+ <div className="flex flex-col-reverse gap-3 border-t border-slate-200 pt-6 sm:flex-row sm:justify-end">
+    <Link to="/dashboard" className="rounded-lg border border-slate-300 bg-white px-6 py-3 text-center text-sm font-semibold text-slate-700 transition hover:bg-slate-50">Cancel </Link>
+    <button type="submit" className="inline-flex items-center justify-center gap-2 rounded-lg bg-indigo-600 px-6 py-3 text-sm font-semibold text-white transition hover:bg-indigo-700"> <PlusCircle size={18} /> Create Decision Room </button>
+</div>
 </section>
 
 <div className="border-t border-slate-200 pt-6">
