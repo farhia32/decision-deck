@@ -1,6 +1,8 @@
-import { LayoutDashboard, Clock3, CheckCircle2,  Users, ArrowRight  } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { LayoutDashboard, Clock3, CheckCircle2,  Users, ArrowRight, Plus  } from 'lucide-react'
 
 function Dashboard() {
+    
 return (
   <div className="min-h-screen bg-slate-50 px-6 py-10">
   <div className="mx-auto max-w-7xl">
