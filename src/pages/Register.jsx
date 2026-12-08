@@ -1,6 +1,9 @@
+import { useState } from 'react'
+import { Eye, EyeOff } from 'lucide-react'
 import AuthLayout from '../layouts/AuthLayout'
 
 function Register() {
+const [showPassword, setShowPassword] = useState(false)   
 return (
   <AuthLayout>
      <div className="mb-8">
@@ -17,6 +20,18 @@ return (
 <div className="mb-5">
     <label htmlFor="email" className="mb-2 block text-sm font-semibold text-slate-700"> Email Addres </label>
     <input type="email" id="email" name="email" placeholder="Enter your email address" autoComplete="email" required className="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"/>
+</div>
+
+
+<div className="mb-5">
+    <label htmlFor="password" className="mb-2 block text-sm font-semibold text-slate-700"> Password </label>
+    <div className="relative">
+    <input type={showPassword ? 'text' : 'password'} id="password" name="password" placeholder="Create a password" autoComplete="new-password" required className="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 pr-12 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100" />
+     <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 transition hover:text-indigo-600"
+         aria-label={showPassword ? 'Hide password' : 'Show password'} >
+        {showPassword ? <EyeOff size={19} /> : <Eye size={19} />}
+    </button>
+    </div>
 </div>
 
 
