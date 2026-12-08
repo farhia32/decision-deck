@@ -62,6 +62,33 @@ return (
     </div>
 </section>
 
+
+<section className="mt-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+    <div>
+        <h2 className="text-lg font-bold text-slate-900"> Quick Actions</h2>
+        <p className="mt-1 text-sm text-slate-500"> Get started with your next decision. </p>
+    </div>
+
+    <div className="mt-6 grid gap-4 sm:grid-cols-2">
+        <Link to="/create-room" className="flex items-center gap-4 rounded-xl border border-slate-200 p-5 transition hover:border-indigo-300 hover:bg-indigo-50/50" >
+         <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600"> <Plus size={22} /> </div>
+ <div>
+     <p className="font-semibold text-slate-900">Create a Room</p>
+     <p className="mt-1 text-sm text-slate-500">Start a new group decision</p>
+ </div>
+     <ArrowRight size={18} className="ml-auto text-slate-400" /></Link>
+
+  <Link to="/join-room" className="flex items-center gap-4 rounded-xl border border-slate-200 p-5 transition hover:border-indigo-300 hover:bg-indigo-50/50">
+    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-slate-600"><Users size={22} /> </div>
+    <div>
+     <p className="font-semibold text-slate-900">Join a Room</p>
+     <p className="mt-1 text-sm text-slate-500">Enter an invitation code</p>
+   </div>
+    <ArrowRight size={18} className="ml-auto text-slate-400" /></Link>
+    </div>
+</section>
+
+
  </div>
      </div>
     )
