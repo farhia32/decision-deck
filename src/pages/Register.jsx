@@ -45,6 +45,13 @@ return (
     </div>
 </div>
 
+<div className="mb-6 flex items-start gap-3">
+    <input type="checkbox" id="terms" name="terms" required className="mt-1 h-4 w-4 shrink-0 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"/>
+    <label htmlFor="terms" className="text-sm leading-6 text-slate-600">
+     I agree to the <span className="font-semibold text-indigo-600">Terms and Conditions</span> and <span className="font-semibold text-indigo-600">Privacy Policy</span>.
+    </label>
+</div>
+
 <button type="submit"className="flex w-full items-center justify-center gap-2 rounded-lg bg-indigo-600 px-6 py-3.5 font-semibold text-white transition hover:bg-indigo-700">
 Create Account <ArrowRight size={18} />
 </button>
