@@ -1,5 +1,4 @@
-import { UserRound, Camera, Pencil } from 'lucide-react'
-
+import { UserRound, Camera, Pencil,FolderOpen, Users, CheckCircle2 } from 'lucide-react'
 function Profile() {
  return (
  <div className="mx-auto max-w-6xl px-6 py-10">
@@ -33,6 +32,34 @@ function Profile() {
 
  </div>
  </div>
+
+<div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
+ <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+  <div className="flex items-center justify-between">
+     <p className="text-sm font-medium text-slate-500"> Rooms Created </p>
+     <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600"> <FolderOpen size={20} /> </div> 
+</div>
+   <h3 className="mt-3 text-2xl font-bold text-slate-900"> 7 </h3>
+</div>
+
+ <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+  <div className="flex items-center justify-between">
+     <p className="text-sm font-medium text-slate-500"> Rooms Joined </p>
+     <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600"> <Users size={20} /></div>
+</div>
+ <h3 className="mt-3 text-2xl font-bold text-slate-900"> 5 </h3>
+ </div>
+
+ <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+  <div className="flex items-center justify-between">
+     <p className="text-sm font-medium text-slate-500">  Decisions Completed </p>
+     <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-green-50 text-green-600"> <CheckCircle2 size={20} /> </div>
+</div>
+
+ <h3 className="mt-3 text-2xl font-bold text-green-600">  12 </h3>
+</div>
+
+</div>
 
 </div>
     )
