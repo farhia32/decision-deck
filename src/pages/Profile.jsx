@@ -55,11 +55,28 @@ function Profile() {
      <p className="text-sm font-medium text-slate-500">  Decisions Completed </p>
      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-green-50 text-green-600"> <CheckCircle2 size={20} /> </div>
 </div>
-
  <h3 className="mt-3 text-2xl font-bold text-green-600">  12 </h3>
 </div>
-
 </div>
+
+
+<div className="mt-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+ <div className="mb-6">
+     <h2 className="text-lg font-bold text-slate-900"> Account Information </h2>
+     <p className="mt-1 text-sm text-slate-500"> Your personal details and account information. </p>
+</div>
+
+<div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+<div>
+    <label className="mb-2 block text-sm font-semibold text-slate-700"> Full Name</label>
+    <div className="rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700"> Farhia Adan</div>
+ </div>
+ <div>
+ <label className="mb-2 block text-sm font-semibold text-slate-700"> Email Address </label>
+ <div className="rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700"> farhia@decisiondeck.app</div></div>
+ </div>
+</div>
+
 
 </div>
     )
