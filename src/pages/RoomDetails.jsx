@@ -1,4 +1,4 @@
-import { Users,Clock3, Copy, MoreHorizontal,Plus, Vote, MessageCircle, Send, BarChart3, Lock } from 'lucide-react'
+import { Users, Clock3, Copy, MoreHorizontal, Plus, Vote, BarChart3, Lock, MessageCircle, Send} from 'lucide-react'
 
 function RoomDetails() {
 return (
@@ -234,7 +234,6 @@ return (
     <p className="mt-2 text-sm text-slate-500"> Be the first to share your thoughts and get the conversation started. </p>
     </div>
 </section>
-
 
   </div>
     )

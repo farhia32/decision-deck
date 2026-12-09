@@ -1,4 +1,5 @@
-import { Trophy } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { Trophy, Users,  CalendarDays, Share2, CheckCircle2, UserRound, Eye,LayoutDashboard, BarChart3 } from 'lucide-react'
 
 function RoomResults() {
 return (
@@ -95,6 +96,64 @@ return (
  </div>
 </section>
 
+<section className="grid gap-6 lg:grid-cols-3">
+<div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm lg:col-span-2">
+ <h2 className="mb-6 text-lg font-bold text-slate-900"> Decision Details </h2>
+  <div className="grid gap-6 sm:grid-cols-2">
+   <div className="flex items-start gap-3">
+<div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600"> <UserRound size={20} /> </div>
+  <div>
+     <p className="text-sm text-slate-500"> Created by</p>
+     <p className="font-semibold text-slate-900"> Room Creator</p>
+</div>
+ </div>
+ <div className="flex items-start gap-3">
+    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600"> <CalendarDays size={20} /></div>
+    <div>
+     <p className="text-sm text-slate-500"> Voting started </p>
+     <p className="font-semibold text-slate-900">  December 5, 2026 </p>
+ </div>
+</div>
+
+  <div className="flex items-start gap-3">
+    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600"><CheckCircle2 size={20} /> </div>
+     <div>
+      <p className="text-sm text-slate-500"> Decision finalized </p>
+      <p className="font-semibold text-slate-900">  December 8, 2026 </p>
+    </div> 
+</div>
+
+ <div className="flex items-start gap-3">
+<div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600"> <Users size={20} /> </div>
+    <div>
+     <p className="text-sm text-slate-500"> Total participants </p>
+     <p className="font-semibold text-slate-900"> 10 members</p>
+     </div>
+</div>
+</div>
+</div>
+
+ <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+   <h2 className="mb-2 text-lg font-bold text-slate-900"> What's Next? </h2>
+    <p className="mb-6 text-sm leading-6 text-slate-500"> Your group has reached a decision. You can revisit the room or share the outcome with others. </p>
+
+<div className="space-y-3">
+     <Link to="/rooms/sample-room" className="flex w-full items-center justify-center gap-2 rounded-lg bg-indigo-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-indigo-700">
+     <Eye size={18} /> View Decision Room
+      </Link>
+
+ <button type="button" onClick={() => navigator.clipboard.writeText(window.location.href)} className="flex w-full items-center justify-center gap-2 rounded-lg border border-slate-200 px-4 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-50">
+     <Share2 size={18} /> Copy Results Link
+</button>
+
+ <Link to="/dashboard" className="flex w-full items-center justify-center gap-2 rounded-lg border border-slate-200 px-4 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-50">
+   <LayoutDashboard size={18} />Return to Dashboard
+</Link>
+
+ </div>
+ </div>
+
+</section>
         </div>
     )
 }
