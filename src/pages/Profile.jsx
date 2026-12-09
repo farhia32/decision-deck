@@ -1,4 +1,4 @@
-import { UserRound, Camera, Pencil,FolderOpen, Users, CheckCircle2 } from 'lucide-react'
+import { UserRound, Camera, Pencil, FolderOpen, Users, CheckCircle2, LockKeyhole, Mail, ChevronRight } from 'lucide-react'
 function Profile() {
  return (
  <div className="mx-auto max-w-6xl px-6 py-10">
@@ -77,6 +77,38 @@ function Profile() {
  </div>
 </div>
 
+<div className="mt-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+  <div className="mb-6">
+   <h2 className="text-lg font-bold text-slate-900"> Account Security</h2>
+   <p className="mt-1 text-sm text-slate-500"> Manage your password and email preferences.</p>
+</div>
+
+<div className="divide-y divide-slate-100">
+ <button type="button" className="flex w-full items-center justify-between py-4 text-left transition hover:bg-slate-50">
+ <div className="flex items-center gap-4">
+     <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600"> <LockKeyhole size={20} /></div>
+    <div>
+    <h3 className="text-sm font-semibold text-slate-900"> Change Password </h3>
+     <p className="mt-1 text-xs text-slate-500"> Update your account password.</p>
+</div>
+</div>
+<ChevronRight size={20} className="text-slate-400" />
+ </button>
+
+<button type="button" className="flex w-full items-center justify-between py-4 text-left transition hover:bg-slate-50">
+   <div className="flex items-center gap-4">
+     <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600"> <Mail size={20} /> </div>
+    <div>
+    <h3 className="text-sm font-semibold text-slate-900"> Update Email Address</h3>
+    <p className="mt-1 text-xs text-slate-500">  Change the email linked to your account. </p>
+ </div>
+</div>
+<ChevronRight size={20} className="text-slate-400" />
+</button>
+
+</div>
+
+</div>
 
 </div>
     )
