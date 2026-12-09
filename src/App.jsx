@@ -14,6 +14,7 @@ import MyRooms from './pages/MyRooms'
 import JoinedRooms from './pages/JoinedRooms'
 import RoomDetails from './pages/RoomDetails'
 import RoomResults from './pages/RoomResults'
+import Profile from './pages/Profile'
 
 function App() {
 return (
@@ -31,6 +32,7 @@ return (
     <Route path="/joined-rooms" element={ <AppLayout><JoinedRooms /></AppLayout>}/>
     <Route path="/rooms/:roomId" element={ <AppLayout> <RoomDetails /></AppLayout>}/>
     <Route path="/rooms/:roomId/results" element={ <AppLayout><RoomResults /></AppLayout> }/>
+    <Route path="/profile" element={<AppLayout><Profile /></AppLayout> }/>
    </Routes>
   )
 }
