@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, useNavigate } from 'react-router-dom'
-import { Layers, Plus, LayoutDashboard, Compass, FolderOpen, Users, UserRound } from 'lucide-react'
+import { Layers, Plus, LayoutDashboard, Compass, FolderOpen, Users, UserRound, Moon, Lightbulb } from 'lucide-react'
 import { onAuthStateChanged } from 'firebase/auth'
 import { doc, onSnapshot } from 'firebase/firestore'
 import { auth, db } from '../firebase/firebase'
@@ -8,6 +8,7 @@ import { auth, db } from '../firebase/firebase'
 function AppLayout({ children }) {
     const [profile, setProfile] = useState(null)
     const [loading, setLoading] = useState(true)
+    const [darkMode, setDarkMode] = useState(() => localStorage.getItem('decisiondeck-theme') === 'dark')
     const navigate = useNavigate()
 
     useEffect(() => {
@@ -53,6 +54,15 @@ function AppLayout({ children }) {
         }
     }, [navigate])
 
+    useEffect(() => {
+  document.documentElement.classList.toggle('dark', darkMode)
+  localStorage.setItem('decisiondeck-theme', darkMode ? 'dark' : 'light')
+}, [darkMode])
+
+const toggleTheme = () => {
+  setDarkMode(previous => !previous)
+}
+
     const navClass = ({ isActive }) => `flex items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium transition ${isActive ? 'bg-indigo-50 text-indigo-600' : 'text-slate-600 hover:bg-slate-50 hover:text-indigo-600'}`
 
     const ProfileLink = () => (
@@ -73,8 +83,8 @@ function AppLayout({ children }) {
     }
 
     return (
-        <div className="min-h-screen bg-slate-50 lg:flex">
-            <aside className="sticky top-0 hidden h-screen w-72 shrink-0 flex-col border-r border-slate-200 bg-white px-6 py-8 lg:flex">
+        <div className="min-h-screen bg-slate-50 dark:bg-[#0B1120] lg:flex">
+            <aside className="sticky top-0 hidden h-screen w-72 shrink-0 flex-col border-r border-slate-200 bg-white px-6 py-8 dark:border-slate-800 dark:bg-slate-900 lg:flex">
                 <Link to="/" className="mb-10 flex items-center gap-3">
                     <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-600 text-white"><Layers size={24} /></div>
                     <span className="text-xl font-bold text-slate-900">DecisionDeck</span>
@@ -93,19 +103,33 @@ function AppLayout({ children }) {
                     <NavLink to="/joined-rooms" className={navClass}><Users size={19} /> Joined Rooms</NavLink>
                 </nav>
 
-                <div className="mt-auto">
-                    <ProfileLink />
-                </div>
+               <div className="mt-auto space-y-4">
+  <button type="button" onClick={toggleTheme} className="flex w-full items-center justify-between rounded-lg border border-slate-200 px-4 py-3 text-sm font-medium text-slate-600 transition hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800" >
+    <span>{darkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'}</span>
+    {darkMode ? <Lightbulb size={19} /> : <Moon size={19} />}
+  </button>
+  <ProfileLink />
+</div>
             </aside>
 
             <div className="min-w-0 flex-1">
-                <header className="border-b border-slate-200 bg-white px-5 py-4 lg:hidden">
-                    <Link to="/" className="flex items-center gap-3">
-                        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-600 text-white"><Layers size={22} /></div>
-                        <span className="text-xl font-bold text-slate-900">DecisionDeck</span>
-                    </Link>
+                <header className="border-b border-slate-200 bg-white px-5 py-4 dark:border-slate-800 dark:bg-slate-900 lg:hidden">
+                   <div className="flex items-center justify-between">
+  <Link to="/" className="flex items-center gap-3">
+    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-600 text-white"><Layers size={22} /></div>
+    <span className="text-xl font-bold text-slate-900 dark:text-white">DecisionDeck</span>
+  </Link>
+  <button
+    type="button"
+    onClick={toggleTheme}
+    aria-label={darkMode ? 'Switch to light mode' : 'Switch to dark mode'}
+    className=" flex items-center gap-3 rounded-lg border border-slate-200 p-2 px-5 text-slate-600 transition hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+  >
+    {darkMode ? <Lightbulb size={20} /> : <Moon size={20} />}
+  </button>
+</div>
 
-                    <div className="mt-4">
+                    <div className="truncate text-sm font-semibold text-slate-800 dark:text-slate-100">
                         <ProfileLink />
                     </div>
 

@@ -262,30 +262,32 @@ function Profile() {
     }
   }
 
+  const inputClass = "w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 dark:border-slate-600 dark:bg-slate-800 dark:text-white dark:placeholder:text-slate-500 dark:focus:border-indigo-400 dark:focus:ring-indigo-900"
+
   if (loading) {
-    return <div className="py-20 text-center text-slate-500">Loading your profile...</div>
+    return <div className="py-20 text-center text-slate-500 dark:text-slate-400">Loading your profile...</div>
   }
 
   return (
     <div className="mx-auto max-w-6xl px-6 py-10">
       <div className="mb-8">
-        <p className="mb-2 text-sm font-semibold text-indigo-600">YOUR ACCOUNT</p>
-        <h1 className="text-3xl font-bold text-slate-900">My Profile</h1>
-        <p className="mt-2 text-sm text-slate-500">Manage your personal information and account settings.</p>
+        <p className="mb-2 text-sm font-semibold text-indigo-600 dark:text-indigo-400">YOUR ACCOUNT</p>
+        <h1 className="text-3xl font-bold text-slate-900 dark:text-white">My Profile</h1>
+        <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">Manage your personal information and account settings.</p>
       </div>
 
-      {message && <p className="mb-5 rounded-lg bg-emerald-50 p-4 text-sm text-emerald-700">{message}</p>}
-      {error && <p className="mb-5 rounded-lg bg-rose-50 p-4 text-sm text-rose-700">{error}</p>}
+      {message && <p className="mb-5 rounded-lg bg-emerald-50 p-4 text-sm text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400">{message}</p>}
+      {error && <p className="mb-5 rounded-lg bg-rose-50 p-4 text-sm text-rose-700 dark:bg-rose-950/40 dark:text-rose-400">{error}</p>}
 
-      <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+      <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-slate-900">
         <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-5">
-            <div className="relative flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-full bg-indigo-100 text-indigo-600">
+            <div className="relative flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-full bg-indigo-100 text-indigo-600 dark:bg-indigo-950 dark:text-indigo-400">
               {user?.photoURL
                 ? <img src={user.photoURL} alt="Profile" className="h-full w-full object-cover" />
                 : <UserRound size={42} />}
 
-              <button type="button" onClick={() => fileInputRef.current?.click()} disabled={saving} className="absolute bottom-0 right-0 flex h-8 w-8 items-center justify-center rounded-full border-2 border-white bg-indigo-600 text-white disabled:opacity-50">
+              <button type="button" onClick={() => fileInputRef.current?.click()} disabled={saving} aria-label="Upload profile picture" className="absolute bottom-0 right-0 flex h-8 w-8 items-center justify-center rounded-full border-2 border-white bg-indigo-600 text-white disabled:opacity-50 dark:border-slate-900">
                 <Camera size={15} />
               </button>
 
@@ -293,31 +295,31 @@ function Profile() {
             </div>
 
             <div>
-              <h2 className="text-xl font-bold text-slate-900">{user?.displayName || 'Add your name'}</h2>
-              <p className="mt-1 text-sm text-slate-500">{user?.email}</p>
-              <p className="mt-2 text-xs text-slate-400">
+              <h2 className="text-xl font-bold text-slate-900 dark:text-white">{user?.displayName || 'Add your name'}</h2>
+              <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{user?.email}</p>
+              <p className="mt-2 text-xs text-slate-400 dark:text-slate-500">
                 Member since {user?.creationTime ? new Date(user.creationTime).toLocaleDateString('en-GB', { month: 'long', year: 'numeric' }) : 'Unavailable'}
               </p>
-              <button type="button" onClick={() => fileInputRef.current?.click()} disabled={saving} className="mt-2 text-xs font-semibold text-indigo-600 hover:text-indigo-700 disabled:opacity-50">
+              <button type="button" onClick={() => fileInputRef.current?.click()} disabled={saving} className="mt-2 text-xs font-semibold text-indigo-600 hover:text-indigo-700 disabled:opacity-50 dark:text-indigo-400 dark:hover:text-indigo-300">
                 {saving ? 'Uploading...' : 'Change profile picture'}
               </button>
             </div>
           </div>
 
-          <button type="button" onClick={() => { setActiveForm(activeForm === 'profile' ? '' : 'profile'); setError(''); setMessage('') }} className="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-200 px-4 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50">
+          <button type="button" onClick={() => { setActiveForm(activeForm === 'profile' ? '' : 'profile'); setError(''); setMessage('') }} className="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-200 px-4 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-slate-600 dark:text-slate-300 dark:hover:bg-slate-800">
             <Pencil size={16} /> Edit Profile
           </button>
         </div>
 
         {activeForm === 'profile' && (
-          <form onSubmit={saveProfile} className="mt-7 space-y-4 border-t border-slate-100 pt-6">
-            <label className="block text-sm font-semibold text-slate-700">Full Name</label>
-            <input value={name} onChange={(event) => setName(event.target.value)} required maxLength={80} className="w-full rounded-lg border border-slate-300 px-4 py-3 text-sm outline-none focus:border-indigo-500" />
+          <form onSubmit={saveProfile} className="mt-7 space-y-4 border-t border-slate-100 pt-6 dark:border-slate-700">
+            <label className="block text-sm font-semibold text-slate-700 dark:text-slate-300">Full Name</label>
+            <input value={name} onChange={(event) => setName(event.target.value)} required maxLength={80} className={inputClass} />
             <div className="flex gap-3">
-              <button disabled={saving} className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white disabled:opacity-50">
+              <button disabled={saving} className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-700 disabled:opacity-50">
                 <Save size={16} /> {saving ? 'Saving...' : 'Save Changes'}
               </button>
-              <button type="button" onClick={() => setActiveForm('')} className="rounded-lg border border-slate-200 px-5 py-2.5 text-sm font-semibold text-slate-600">Cancel</button>
+              <button type="button" onClick={() => setActiveForm('')} className="rounded-lg border border-slate-200 px-5 py-2.5 text-sm font-semibold text-slate-600 transition hover:bg-slate-50 dark:border-slate-600 dark:text-slate-300 dark:hover:bg-slate-800">Cancel</button>
             </div>
           </form>
         )}
@@ -325,87 +327,87 @@ function Profile() {
 
       <section className="mt-6 grid gap-4 sm:grid-cols-3">
         {[
-          { label: 'Rooms Created', value: stats.created, icon: FolderOpen, color: 'text-indigo-600' },
-          { label: 'Rooms Joined', value: stats.joined, icon: Users, color: 'text-blue-600' },
-          { label: 'Decisions Completed', value: stats.completed, icon: CheckCircle2, color: 'text-emerald-600' }
+          { label: 'Rooms Created', value: stats.created, icon: FolderOpen, color: 'text-indigo-600 dark:text-indigo-400' },
+          { label: 'Rooms Joined', value: stats.joined, icon: Users, color: 'text-blue-600 dark:text-blue-400' },
+          { label: 'Decisions Completed', value: stats.completed, icon: CheckCircle2, color: 'text-emerald-600 dark:text-emerald-400' }
         ].map((item) => (
-          <div key={item.label} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+          <div key={item.label} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-slate-900">
             <div className="flex items-center justify-between">
-              <p className="text-sm font-medium text-slate-500">{item.label}</p>
+              <p className="text-sm font-medium text-slate-500 dark:text-slate-400">{item.label}</p>
               <item.icon size={22} className={item.color} />
             </div>
-            <h3 className="mt-4 text-3xl font-bold text-slate-900">{item.value}</h3>
+            <h3 className="mt-4 text-3xl font-bold text-slate-900 dark:text-white">{item.value}</h3>
           </div>
         ))}
       </section>
 
-      <section className="mt-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-        <h2 className="text-lg font-bold text-slate-900">Account Information</h2>
-        <p className="mt-1 text-sm text-slate-500">Your current account details.</p>
+      <section className="mt-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-slate-900">
+        <h2 className="text-lg font-bold text-slate-900 dark:text-white">Account Information</h2>
+        <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">Your current account details.</p>
 
         <div className="mt-6 grid gap-5 sm:grid-cols-2">
           <div>
-            <p className="mb-2 text-sm font-semibold text-slate-700">Full Name</p>
-            <div className="rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700">{user?.displayName || 'Not provided'}</div>
+            <p className="mb-2 text-sm font-semibold text-slate-700 dark:text-slate-300">Full Name</p>
+            <div className="rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">{user?.displayName || 'Not provided'}</div>
           </div>
           <div>
-            <p className="mb-2 text-sm font-semibold text-slate-700">Email Address</p>
-            <div className="rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700">{user?.email}</div>
+            <p className="mb-2 text-sm font-semibold text-slate-700 dark:text-slate-300">Email Address</p>
+            <div className="rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">{user?.email}</div>
           </div>
         </div>
       </section>
 
-      <section className="mt-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-        <h2 className="text-lg font-bold text-slate-900">Account Security</h2>
-        <p className="mt-1 text-sm text-slate-500">Keep your account details up to date.</p>
+      <section className="mt-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-slate-900">
+        <h2 className="text-lg font-bold text-slate-900 dark:text-white">Account Security</h2>
+        <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">Keep your account details up to date.</p>
 
-        <div className="mt-5 divide-y divide-slate-100">
-          <button type="button" onClick={() => { setActiveForm(activeForm === 'password' ? '' : 'password'); setError(''); setMessage('') }} className="flex w-full items-center justify-between py-4 text-left hover:bg-slate-50">
+        <div className="mt-5 divide-y divide-slate-100 dark:divide-slate-700">
+          <button type="button" onClick={() => { setActiveForm(activeForm === 'password' ? '' : 'password'); setError(''); setMessage('') }} className="flex w-full items-center justify-between py-4 text-left transition hover:bg-slate-50 dark:hover:bg-slate-800/50">
             <div className="flex items-center gap-4">
-              <LockKeyhole size={21} className="text-indigo-600" />
+              <LockKeyhole size={21} className="text-indigo-600 dark:text-indigo-400" />
               <div>
-                <h3 className="text-sm font-semibold text-slate-900">Change Password</h3>
-                <p className="mt-1 text-xs text-slate-500">Update your account password.</p>
+                <h3 className="text-sm font-semibold text-slate-900 dark:text-white">Change Password</h3>
+                <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">Update your account password.</p>
               </div>
             </div>
-            <ChevronRight size={20} className="text-slate-400" />
+            <ChevronRight size={20} className="text-slate-400 dark:text-slate-500" />
           </button>
 
           {activeForm === 'password' && (
             <form onSubmit={updateAccountPassword} className="space-y-4 py-5">
-              <input type="password" placeholder="Current password" value={currentPassword} onChange={(event) => setCurrentPassword(event.target.value)} required className="w-full rounded-lg border border-slate-300 px-4 py-3 text-sm" />
-              <input type="password" placeholder="New password (at least 6 characters)" value={newPassword} onChange={(event) => setNewPassword(event.target.value)} required minLength={6} className="w-full rounded-lg border border-slate-300 px-4 py-3 text-sm" />
-              <button disabled={saving} className="rounded-lg bg-indigo-600 px-5 py-3 text-sm font-semibold text-white disabled:opacity-50">{saving ? 'Updating...' : 'Update Password'}</button>
+              <input type="password" placeholder="Current password" value={currentPassword} onChange={(event) => setCurrentPassword(event.target.value)} required className={inputClass} />
+              <input type="password" placeholder="New password (at least 6 characters)" value={newPassword} onChange={(event) => setNewPassword(event.target.value)} required minLength={6} className={inputClass} />
+              <button disabled={saving} className="rounded-lg bg-indigo-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-indigo-700 disabled:opacity-50">{saving ? 'Updating...' : 'Update Password'}</button>
             </form>
           )}
 
-          <button type="button" onClick={() => { setActiveForm(activeForm === 'email' ? '' : 'email'); setError(''); setMessage('') }} className="flex w-full items-center justify-between py-4 text-left hover:bg-slate-50">
+          <button type="button" onClick={() => { setActiveForm(activeForm === 'email' ? '' : 'email'); setError(''); setMessage('') }} className="flex w-full items-center justify-between py-4 text-left transition hover:bg-slate-50 dark:hover:bg-slate-800/50">
             <div className="flex items-center gap-4">
-              <Mail size={21} className="text-indigo-600" />
+              <Mail size={21} className="text-indigo-600 dark:text-indigo-400" />
               <div>
-                <h3 className="text-sm font-semibold text-slate-900">Update Email Address</h3>
-                <p className="mt-1 text-xs text-slate-500">Change the email linked to your account.</p>
+                <h3 className="text-sm font-semibold text-slate-900 dark:text-white">Update Email Address</h3>
+                <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">Change the email linked to your account.</p>
               </div>
             </div>
-            <ChevronRight size={20} className="text-slate-400" />
+            <ChevronRight size={20} className="text-slate-400 dark:text-slate-500" />
           </button>
 
           {activeForm === 'email' && (
             <form onSubmit={updateAccountEmail} className="space-y-4 py-5">
-              <input type="email" placeholder="New email address" value={newEmail} onChange={(event) => setNewEmail(event.target.value)} required className="w-full rounded-lg border border-slate-300 px-4 py-3 text-sm" />
-              <input type="password" placeholder="Current password" value={currentPassword} onChange={(event) => setCurrentPassword(event.target.value)} required className="w-full rounded-lg border border-slate-300 px-4 py-3 text-sm" />
-              <button disabled={saving} className="rounded-lg bg-indigo-600 px-5 py-3 text-sm font-semibold text-white disabled:opacity-50">{saving ? 'Updating...' : 'Update Email'}</button>
+              <input type="email" placeholder="New email address" value={newEmail} onChange={(event) => setNewEmail(event.target.value)} required className={inputClass} />
+              <input type="password" placeholder="Current password" value={currentPassword} onChange={(event) => setCurrentPassword(event.target.value)} required className={inputClass} />
+              <button disabled={saving} className="rounded-lg bg-indigo-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-indigo-700 disabled:opacity-50">{saving ? 'Updating...' : 'Update Email'}</button>
             </form>
           )}
         </div>
       </section>
 
-      <section className="mt-6 flex flex-col justify-between gap-4 rounded-2xl border border-rose-100 bg-white p-6 sm:flex-row sm:items-center">
+      <section className="mt-6 flex flex-col justify-between gap-4 rounded-2xl border border-rose-100 bg-white p-6 dark:border-rose-900/50 dark:bg-slate-900 sm:flex-row sm:items-center">
         <div>
-          <h2 className="font-bold text-slate-900">Sign Out</h2>
-          <p className="mt-1 text-sm text-slate-500">Sign out of your DecisionDeck account on this device.</p>
+          <h2 className="font-bold text-slate-900 dark:text-white">Sign Out</h2>
+          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">Sign out of your DecisionDeck account on this device.</p>
         </div>
-        <button type="button" onClick={handleSignOut} className="inline-flex items-center justify-center gap-2 rounded-lg border border-rose-200 px-5 py-3 text-sm font-semibold text-rose-600 hover:bg-rose-50">
+        <button type="button" onClick={handleSignOut} className="inline-flex items-center justify-center gap-2 rounded-lg border border-rose-200 px-5 py-3 text-sm font-semibold text-rose-600 transition hover:bg-rose-50 dark:border-rose-900 dark:text-rose-400 dark:hover:bg-rose-950/40">
           <LogOut size={17} /> Sign Out
         </button>
       </section>

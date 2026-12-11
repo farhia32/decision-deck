@@ -1,1 +1,85 @@
 @import "tailwindcss";
+
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+
+  --color-primary: #4F46E5;
+  --color-primary-hover: #4338CA;
+  --color-secondary: #6366F1;
+  --color-accent: #8B5CF6;
+
+  --color-background: #F8FAFC;
+  --color-surface: #FFFFFF;
+  --color-surface-secondary: #F1F5F9;
+  --color-surface-accent: #EEF2FF;
+
+  --color-text: #0F172A;
+  --color-text-secondary: #475569;
+  --color-text-muted: #64748B;
+
+  --color-border: #E2E8F0;
+  --color-border-strong: #CBD5E1;
+
+  --color-success: #16A34A;
+  --color-success-bg: #DCFCE7;
+  --color-warning: #D97706;
+  --color-warning-bg: #FEF3C7;
+  --color-danger: #DC2626;
+  --color-danger-bg: #FEE2E2;
+
+  --color-sidebar: #FFFFFF;
+  --color-header: #FFFFFF;
+  --color-input: #FFFFFF;
+  --color-overlay: rgb(15 23 42 / 0.5);
+
+  --shadow-card: 0 1px 3px rgb(15 23 42 / 0.06);
+}
+
+/* DARK MODE */
+:root.dark {
+  color-scheme: dark;
+
+  --color-primary: #818CF8;
+  --color-primary-hover: #6366F1;
+  --color-secondary: #A5B4FC;
+  --color-accent: #C4B5FD;
+
+  --color-background: #0B1120;
+  --color-surface: #111827;
+  --color-surface-secondary: #1E293B;
+  --color-surface-accent: #252B4A;
+
+  --color-text: #F8FAFC;
+  --color-text-secondary: #CBD5E1;
+  --color-text-muted: #94A3B8;
+
+  --color-border: #334155;
+  --color-border-strong: #475569;
+
+  --color-success: #4ADE80;
+  --color-success-bg: #123524;
+  --color-warning: #FBBF24;
+  --color-warning-bg: #422D12;
+  --color-danger: #F87171;
+  --color-danger-bg: #451D24;
+
+  --color-sidebar: #0F172A;
+  --color-header: #0F172A;
+  --color-input: #1E293B;
+  --color-overlay: rgb(0 0 0 / 0.7);
+
+  --shadow-card: 0 1px 3px rgb(0 0 0 / 0.25);
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-text);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+* {
+  border-color: var(--color-border);
+}
