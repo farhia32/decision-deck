@@ -1,10 +1,11 @@
-
 import { useEffect, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { onAuthStateChanged } from 'firebase/auth'
-import { addDoc, collection, doc, getDoc, onSnapshot, runTransaction, serverTimestamp, updateDoc } from 'firebase/firestore'
-import { Users, Clock3, Copy, MoreHorizontal, Vote, BarChart3, MessageCircle, Send, CheckCircle2 } from 'lucide-react'
+import { addDoc, collection, doc, getDoc, getDocs, onSnapshot, query, runTransaction, serverTimestamp, updateDoc } from 'firebase/firestore'
+import { Users, Clock3, Copy, MoreHorizontal, Vote, BarChart3, MessageCircle, Send, CheckCircle2, RefreshCw, ExternalLink, LoaderCircle } from 'lucide-react'
 import { auth, db } from '../firebase/firebase'
+import { generateRoomSuggestions } from '../firebase/aiSuggestions'
+import { findPlaceImage } from '../firebase/placeImages'
 
 function getLocalDateString() {
   const today = new Date()
@@ -58,6 +59,7 @@ function RoomDetails() {
   const [error, setError] = useState('')
   const [comment, setComment] = useState('')
   const [submitting, setSubmitting] = useState(false)
+  const [replacingOptionId, setReplacingOptionId] = useState(null)
   const [message, setMessage] = useState('')
   const [copied, setCopied] = useState(false)
 
@@ -194,6 +196,7 @@ function RoomDetails() {
   const isActive = room?.status === 'active' && !deadlinePassed
   const myVote = votes.find((item) => item.userId === currentUser?.uid)
   const hasVoted = Boolean(myVote)
+  const canReplaceSuggestions = isCreator && isActive && votes.length === 0
 
   useEffect(() => {
     if (!room || room.status !== 'active' || !deadlinePassed || !currentUser) return
@@ -223,6 +226,82 @@ function RoomDetails() {
     } catch (err) {
       console.error('Error copying invitation code:', err)
       setMessage('Could not copy the invitation code.')
+    }
+  }
+
+  const handleReplaceSuggestion = async (option) => {
+    if (!canReplaceSuggestions || replacingOptionId || submitting) return
+
+    try {
+      setReplacingOptionId(option.id)
+      setMessage('Generating a new suggestion...')
+
+      const generated = await generateRoomSuggestions(room.title, room.description || '')
+      const existingTitles = options
+        .filter((item) => item.id !== option.id)
+        .map((item) => item.title.trim().toLowerCase())
+
+      const replacement = generated.find((item) => (
+        item.title &&
+        !existingTitles.includes(item.title.trim().toLowerCase())
+      ))
+
+      if (!replacement) {
+        throw new Error('The AI could not generate a different suggestion. Please try again.')
+      }
+
+      setMessage('Finding an image for the new suggestion...')
+
+      const image = await findPlaceImage(replacement.imageSearchTerm || replacement.title)
+
+      const optionRef = doc(db, 'rooms', roomId, 'options', option.id)
+      const roomRef = doc(db, 'rooms', roomId)
+      const votesRef = collection(db, 'rooms', roomId, 'votes')
+
+      await runTransaction(db, async (transaction) => {
+        const roomSnapshot = await transaction.get(roomRef)
+        const optionSnapshot = await transaction.get(optionRef)
+        const votesSnapshot = await getDocs(votesRef)
+
+        if (!roomSnapshot.exists() || !optionSnapshot.exists()) {
+          throw new Error('This room or suggestion no longer exists.')
+        }
+
+        const latestRoom = roomSnapshot.data()
+
+        if (latestRoom.createdBy !== currentUser.uid) {
+          throw new Error('Only the room creator can replace suggestions.')
+        }
+
+        if (latestRoom.status !== 'active' || hasDeadlinePassed(latestRoom)) {
+          throw new Error('Suggestions cannot be replaced after voting closes.')
+        }
+
+        if (!votesSnapshot.empty) {
+          throw new Error('A vote has already been submitted. Suggestions can no longer be replaced.')
+        }
+
+        transaction.update(optionRef, {
+          title: replacement.title,
+          country: replacement.country || '',
+          placeType: replacement.placeType || '',
+          description: replacement.description || '',
+          whyRecommended: replacement.whyRecommended || '',
+          imageSearchTerm: replacement.imageSearchTerm || '',
+          imageUrl: image?.imageUrl || '',
+          imageSource: image?.imageSource || '',
+          imageLicense: image?.imageLicense || '',
+          imageArtist: image?.imageArtist || '',
+          updatedAt: serverTimestamp()
+        })
+      })
+
+      setMessage('Suggestion replaced successfully!')
+    } catch (err) {
+      console.error('Error replacing suggestion:', err)
+      setMessage(err.message || 'Could not replace this suggestion. Please try again.')
+    } finally {
+      setReplacingOptionId(null)
     }
   }
 
@@ -453,6 +532,11 @@ function RoomDetails() {
         <div className="mb-6">
           <h2 className="text-xl font-bold text-slate-900 dark:text-white">The Three Suggestions</h2>
           <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">Explore each suggestion before making your decision.</p>
+          {isCreator && isActive && (
+            <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
+              You can replace suggestions until the first vote is submitted.
+            </p>
+          )}
         </div>
 
         {options.length === 0 ? (
@@ -463,14 +547,57 @@ function RoomDetails() {
         ) : (
           <div className="grid gap-5 md:grid-cols-3">
             {options.map((option, index) => (
-              <article key={option.id} className="rounded-xl border border-slate-200 p-5 dark:border-slate-700 dark:bg-slate-800/50">
-                <span className="text-xs font-semibold uppercase tracking-wide text-indigo-600 dark:text-indigo-400">Suggestion {index + 1}</span>
-                <h3 className="mt-3 text-lg font-bold text-slate-900 dark:text-white">{option.title}</h3>
-                <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">{option.description || 'No description provided.'}</p>
-                <p className="mt-4 text-xs text-slate-400">Suggested by {option.creatorName || room.creatorName || 'Room Creator'}</p>
+              <article key={option.id} className="overflow-hidden rounded-xl border border-slate-200 dark:border-slate-700 dark:bg-slate-800/50">
+                {option.imageUrl ? (
+                  <img src={option.imageUrl} alt={option.title} className="h-48 w-full object-cover" />
+                ) : (
+                  <div className="flex h-48 items-center justify-center bg-slate-100 text-slate-400 dark:bg-slate-800">
+                    <ImagePlus size={35} />
+                  </div>
+                )}
+                <div className="p-5">
+                  <span className="text-xs font-semibold uppercase tracking-wide text-indigo-600 dark:text-indigo-400">Suggestion {index + 1}</span>
+                  <h3 className="mt-3 text-lg font-bold text-slate-900 dark:text-white">{option.title}</h3>
+                  {(option.placeType || option.country) && (
+                    <p className="mt-1 text-xs font-medium text-slate-500 dark:text-slate-400">
+                      {[option.placeType, option.country].filter(Boolean).join(' · ')}
+                    </p>
+                  )}
+                  <p className="mt-3 text-sm leading-6 text-slate-600 dark:text-slate-300">{option.description || 'No description provided.'}</p>
+                  {option.whyRecommended && (
+                    <div className="mt-4 rounded-lg bg-indigo-50 p-3 dark:bg-indigo-950/50">
+                      <p className="text-xs font-semibold text-indigo-700 dark:text-indigo-300">Why we recommend it</p>
+                      <p className="mt-1 text-xs leading-5 text-indigo-800 dark:text-indigo-200">{option.whyRecommended}</p>
+                    </div>
+                  )}
+                  <p className="mt-4 text-xs text-slate-400">Suggested by {option.creatorName || room.creatorName || 'Room Creator'}</p>
+                  {option.imageSource && (
+                    <a href={option.imageSource} target="_blank" rel="noreferrer" className="mt-3 inline-flex items-center gap-1 text-xs text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400">
+                      Image: {option.imageLicense || 'Wikimedia Commons'} <ExternalLink size={12} />
+                    </a>
+                  )}
+                  {option.imageArtist && <p className="mt-1 text-xs text-slate-400">Author: {option.imageArtist}</p>}
+                  {canReplaceSuggestions && (
+                    <button
+                      type="button"
+                      onClick={() => handleReplaceSuggestion(option)}
+                      disabled={Boolean(replacingOptionId) || submitting}
+                      className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-lg border border-indigo-200 px-4 py-2.5 text-sm font-semibold text-indigo-600 transition hover:bg-indigo-50 disabled:cursor-not-allowed disabled:opacity-50 dark:border-indigo-800 dark:text-indigo-300 dark:hover:bg-indigo-950"
+                    >
+                      {replacingOptionId === option.id ? <LoaderCircle size={16} className="animate-spin" /> : <RefreshCw size={16} />}
+                      {replacingOptionId === option.id ? 'Generating...' : 'Replace Suggestion'}
+                    </button>
+                  )}
+                </div>
               </article>
             ))}
           </div>
+        )}
+
+        {isCreator && hasVoted && (
+          <p className="mt-5 rounded-lg bg-amber-50 p-3 text-sm text-amber-800 dark:bg-amber-950/40 dark:text-amber-300">
+            Suggestions can no longer be replaced because voting has started.
+          </p>
         )}
       </section>
 
@@ -504,7 +631,7 @@ function RoomDetails() {
                 <p className="text-xs font-semibold uppercase tracking-wide text-indigo-600 dark:text-indigo-400">Option {index + 1}</p>
                 <h3 className="mt-2 font-bold text-slate-900 dark:text-white">{option.title}</h3>
                 <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">{option.description || 'No description provided.'}</p>
-                <button type="button" onClick={() => handleVote(option.id)} disabled={submitting} className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-indigo-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-60">
+                <button type="button" onClick={() => handleVote(option.id)} disabled={submitting || Boolean(replacingOptionId)} className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-indigo-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-60">
                   <Vote size={17} /> {submitting ? 'Submitting...' : 'Vote for this suggestion'}
                 </button>
               </div>
